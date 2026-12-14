@@ -65,9 +65,9 @@ class ViewController: UIViewController {
     }
     
     func setRootViewController(_ viewController: UIViewController) {
-        if let appDelegate = UIApplication.shared.delegate as? AppDelegate {
-            appDelegate.window?.rootViewController = viewController
-        }
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let sceneDelegate = scene.delegate as? ETSceneDelegate else { return }
+        sceneDelegate.window?.rootViewController = viewController
     }
 }
 

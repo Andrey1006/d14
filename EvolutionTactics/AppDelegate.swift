@@ -5,31 +5,29 @@ import FirebaseRemoteConfigInternal
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
-    var window: UIWindow?
     weak var initialVC: ViewController?
     static var orientationLock = UIInterfaceOrientationMask.all
-    private var remoteConfig: RemoteConfig?
+    private(set) var remoteConfig: RemoteConfig?
     private let hasRequestedReviewKey = "hasRequestedReview"
     private let launchCountKey = "launchCount"
-    
+
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        
+
         FirebaseApp.configure()
-        
+
         remoteConfig = RemoteConfig.remoteConfig()
         setupRemoteConfig()
-        
-        let viewController = ViewController()
-        initialVC = viewController
-        
-        window = UIWindow(frame: UIScreen.main.bounds)
-        window?.rootViewController = initialVC
-        window?.makeKeyAndVisible()
-        
-        start(viewController: viewController)
 
         return true
+    }
+
+    func application(_ application: UIApplication,
+                     configurationForConnecting connectingSceneSession: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let config = UISceneConfiguration(name: "Default", sessionRole: connectingSceneSession.role)
+        config.delegateClass = ETSceneDelegate.self
+        return config
     }
     
     func setupRemoteConfig() {
